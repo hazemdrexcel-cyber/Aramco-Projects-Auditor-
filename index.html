@@ -466,7 +466,7 @@ function drawHeat(){
   ITEMS.forEach(([k],i)=>{const cx=W-nameW-(i+.5)*cw;x.save();x.translate(cx-4,headH-10);x.rotate(-Math.PI/4);x.textAlign='left';x.fillStyle=ink;x.font='600 12px "IBM Plex Sans Arabic",Tahoma';x.fillText(SHORT[k][0],0,-6);x.fillStyle=mu;x.font='11px "IBM Plex Sans Arabic",Tahoma';x.fillText(SHORT[k][1],0,8);x.restore()});
   x.textAlign='center';x.fillStyle=ink;x.font='600 12px "IBM Plex Sans Arabic",Tahoma';x.fillText('السلامة',pctW/2,headH-26);x.fillStyle=mu;x.font='11px "IBM Plex Sans Arabic",Tahoma';x.fillText('Health',pctW/2,headH-12);
   const sym={2:'✓',1:'~',0:'✕'};
-  L.forEach((p,r)=>{const y=headH+r*rh;drawName(x,p,W,y,rh,nameW-12);
+  L.forEach((p,r)=>{const y=headH+r*rh;drawName(x,p,W,y,rh,nameW-12);heatMap.push({x0:W-nameW,x1:W,y0:y,y1:y+rh,p,name:1});heatMap.push({x0:0,x1:pctW,y0:y,y1:y+rh,p,name:1});
     ITEMS.forEach(([k,l,,e],i)=>{const s=score(k,p[k]);const cx=W-nameW-(i+1)*cw;x.fillStyle=s===undefined||s===null?na:col[s];x.beginPath();x.roundRect(cx+2,y+4,cw-4,rh-8,6);x.fill();
       if(s===0||s===1||s===2){x.fillStyle='rgba(255,255,255,.95)';x.font='700 14px "IBM Plex Sans Arabic",Tahoma';x.textAlign='center';x.textBaseline='middle';x.fillText(sym[s],cx+cw/2,y+rh/2+1)}
       if(p['n_'+k]){x.fillStyle='#ffd84a';x.beginPath();x.moveTo(cx+cw-2,y+4);x.lineTo(cx+cw-14,y+4);x.lineTo(cx+cw-2,y+16);x.closePath();x.fill()}
@@ -492,14 +492,14 @@ function drawGantt(){
     x.font='10.5px "IBM Plex Sans Arabic",Tahoma';x.fillStyle=css('--mute');x.fillText(d<0?'يوم منذ الانتهاء · days ago':'يوم متبقٍ · days left',x1+6,y+rh/2+8);
     const o=pn(p.name);x.textAlign='left';x.fillStyle=css('--ink');x.font='600 13px "IBM Plex Sans Arabic",Tahoma';
     if(o.e){x.fillText(clip(x,o.a,nameW-8),4,y+rh/2-8);x.fillStyle=css('--mute');x.font='11px "IBM Plex Sans Arabic",Tahoma';x.fillText(clip(x,o.e,nameW-8),4,y+rh/2+9)}else x.fillText(clip(x,o.a,nameW-8),4,y+rh/2);
-    ganttMap.push({x0,x1,y0:y,y1:y+rh,p})});
+    ganttMap.push({x0,x1,y0:y,y1:y+rh,p});ganttMap.push({x0:0,x1:nameW,y0:y,y1:y+rh,p,name:1})});
   const tx=X(T0);x.strokeStyle='#e6b800';x.lineWidth=2;x.setLineDash([5,4]);x.beginPath();x.moveTo(tx,top-8);x.lineTo(tx,c.height);x.stroke();x.setLineDash([]);x.lineWidth=1;
   x.fillStyle='#c99a00';x.font='700 11px "IBM Plex Sans Arabic",Tahoma';x.textAlign='center';x.fillText('اليوم · Today',tx,c.height/(window.devicePixelRatio||1)-4);
 }
 function hit(map,c,e){const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;return map.find(m=>px>=m.x0&&px<=m.x1&&py>=m.y0&&py<=m.y1)}
-$('#cHeat').addEventListener('mousemove',e=>{const m=hit(heatMap,e.currentTarget,e);e.currentTarget.style.cursor=m?'pointer':'default';if(!m)return hideTip();const nt=m.p['n_'+m.k];showTip(e,`<b>${esc(pname(m.p.name))}</b><br>${esc(m.l)}:<br>${esc(ar(m.p[m.k]))}${nt?`<br><span style="color:#ffd84a">📝 ${esc(nt)}</span>`:''}`)});
+$('#cHeat').addEventListener('mousemove',e=>{const m=hit(heatMap,e.currentTarget,e);e.currentTarget.style.cursor=m?'pointer':'default';if(!m)return hideTip();if(m.name)return showTip(e,`<b>${esc(pname(m.p.name))}</b><br>اضغط لفتح المشروع / Click to open project`);const nt=m.p['n_'+m.k];showTip(e,`<b>${esc(pname(m.p.name))}</b><br>${esc(m.l)}:<br>${esc(ar(m.p[m.k]))}${nt?`<br><span style="color:#ffd84a">📝 ${esc(nt)}</span>`:''}`)});
 $('#cHeat').addEventListener('mouseleave',hideTip);$('#cHeat').addEventListener('click',e=>{const m=hit(heatMap,e.currentTarget,e);if(m){hideTip();openP(m.p.id)}});
-$('#cGantt').addEventListener('mousemove',e=>{const m=hit(ganttMap,e.currentTarget,e);e.currentTarget.style.cursor=m?'pointer':'default';if(!m)return hideTip();const e2=pd(m.p.endDate),d=Math.round((e2-T0)/864e5);showTip(e,`<b>${esc(pname(m.p.name))}</b><br>التوقيع / Signed: ${fd(m.p.signDate)}<br>الانتهاء / Ends: ${fd(m.p.endDate)}<br>${d>=0?'متبقٍ '+d+' يوماً / '+d+' days left':'منتهٍ منذ '+(-d)+' يوماً / expired '+(-d)+' days ago'}`)});
+$('#cGantt').addEventListener('mousemove',e=>{const m=hit(ganttMap,e.currentTarget,e);e.currentTarget.style.cursor=m?'pointer':'default';if(!m)return hideTip();if(m.name)return showTip(e,`<b>${esc(pname(m.p.name))}</b><br>اضغط لفتح المشروع / Click to open project`);const e2=pd(m.p.endDate),d=Math.round((e2-T0)/864e5);showTip(e,`<b>${esc(pname(m.p.name))}</b><br>التوقيع / Signed: ${fd(m.p.signDate)}<br>الانتهاء / Ends: ${fd(m.p.endDate)}<br>${d>=0?'متبقٍ '+d+' يوماً / '+d+' days left':'منتهٍ منذ '+(-d)+' يوماً / expired '+(-d)+' days ago'}`)});
 $('#cGantt').addEventListener('mouseleave',hideTip);$('#cGantt').addEventListener('click',e=>{const m=hit(ganttMap,e.currentTarget,e);if(m){hideTip();openP(m.p.id)}});
 let rz;const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('#v-dash').hidden){drawHeat();drawGantt()}},80)});ro.observe($('#v-dash'));
 
