@@ -97,7 +97,7 @@ h1 .en{font-size:.5em;margin-top:6px}.headline .en{font-size:.56em;margin-top:6p
 .kpi .ic{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);margin-bottom:8px}
 .kpi .ic svg{width:22px;height:22px}
 .kpi .l{font-size:14px;font-weight:600}.kpi .l .en{font-size:12px}
-.kpi .v{font-size:clamp(24px,2.3vw,32px);font-weight:700;line-height:1.15;white-space:nowrap;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .v{font-size:clamp(24px,2.3vw,32px);font-weight:700;line-height:1.15;white-space:nowrap;margin-top:6px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right;overflow:hidden;max-width:100%}
 .kpi .v small{font-size:.45em;font-weight:600;margin:0 6px;opacity:.8}
 .kpi .s{font-size:12.5px;color:var(--mute);line-height:1.4}
 .kpi .s{margin-bottom:12px}
@@ -244,7 +244,7 @@ td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hitem .h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}
 .hitem .h b{font-size:15px}
 .tag{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);font-weight:600}
-.tag.create{color:var(--ok)}.tag.delete,.tag.delfile{color:var(--bad)}.tag.note{color:var(--brand)}.tag.import{color:var(--mid)}
+.tag.create{color:var(--ok)}.tag.delete,.tag.delfile,.tag.deldoc{color:var(--bad)}.tag.doc{color:var(--ok)}.tag.note{color:var(--brand)}.tag.import{color:var(--mid)}
 .chg{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
 .chg li{padding:3px 0}.chg s{color:var(--bad);text-decoration-thickness:1px}.chg ins{color:var(--ok);text-decoration:none;font-weight:600}
 .lnk{background:none;border:0;color:var(--brand);cursor:pointer;font-weight:600;padding:4px 0;min-height:32px}
@@ -255,7 +255,7 @@ td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="wrap">
     <div class="bar">
       <select id="hP"><option value="">كل المشاريع / All projects</option></select>
-      <select id="hA"><option value="">كل العمليات / All actions</option><option value="create">إضافة / Created</option><option value="update">تعديل / Updated</option><option value="note">ملاحظة / Note</option><option value="delete">حذف / Deleted</option><option value="import">استيراد / Import</option><option value="delfile">حذف مرفق / File removed</option></select>
+      <select id="hA"><option value="">كل العمليات / All actions</option><option value="create">إضافة / Created</option><option value="update">تعديل / Updated</option><option value="note">ملاحظة / Note</option><option value="delete">حذف / Deleted</option><option value="import">استيراد / Import</option><option value="delfile">حذف مرفق / File removed</option><option value="doc">رفع مستند / Document</option><option value="deldoc">حذف مستند / Document removed</option></select>
     </div>
     <div id="hList"></div>
   </div>
@@ -267,6 +267,41 @@ td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fs h4{margin:0 0 10px;font-size:16px}
 .ihead,.irow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,260px) minmax(0,1fr);gap:12px;align-items:center}
 .ihead{font-size:13px;font-weight:700;color:var(--mute);padding:0 4px 8px;border-bottom:2px solid var(--line)}
+@media(min-width:1600px){.dtabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(max-width:520px){.dtabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.dtab{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:50px;padding:6px 12px;font-size:15px;border:0;border-radius:10px;background:none;cursor:pointer;font:inherit;font-weight:700;color:var(--mute);line-height:1.2;text-align:start}
+.dtab:hover{background:var(--card);color:var(--ink)}
+.dtab[aria-selected=true]{background:var(--brand);color:light-dark(#fff,#08161c)}
+.dtab .n{min-width:22px;padding:1px 7px;border-radius:99px;font-size:11.5px;background:color-mix(in srgb,currentColor 14%,transparent);text-align:center}
+.dtab .n.z{opacity:.5}
+.dfiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.dfile{display:flex;align-items:center;gap:8px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font:inherit;font-size:13.5px;color:var(--ink);text-align:start;min-height:44px}
+.dfile:hover{border-color:var(--brand)}
+.dfile[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--card));box-shadow:inset -3px 0 0 var(--brand)}
+.dfile .ext{flex:none;font-size:10.5px;font-weight:800;padding:3px 6px;border-radius:6px;color:#fff;background:#64748b}
+.dfile .ext.pdf{background:#c73b3b}.dfile .ext.xls{background:#1f7a4d}.dfile .ext.img{background:#7c4dbd}.dfile .ext.doc{background:#2b5cb8}
+.dfile .nm,.dview .bar b{unicode-bidi:plaintext}
+.dfile .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
+.dfile .dt{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.dview{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.dview .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}
+.dview .bar b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.dview .bar .acts2{display:flex;gap:6px;flex-wrap:wrap}
+.dview .bar .btn{min-height:38px;padding:4px 12px;font-size:13px}
+.dstage{height:min(72vh,720px);background:light-dark(#eef0f3,#0d1114);position:relative}
+.dstage iframe,.dstage img{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#fff}
+.dstage .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px}
+.dstage .xl{height:100%;overflow:auto;background:var(--card)}
+.xl .sh{position:sticky;top:0;z-index:2;display:flex;gap:4px;padding:6px;background:var(--soft);border-bottom:1px solid var(--line);overflow-x:auto}
+.xl .sh button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.xl .sh button[aria-pressed=true]{background:#1f7a4d;color:#fff;border-color:#1f7a4d}
+.xl table{border-collapse:collapse;font-size:12.5px;direction:ltr;margin:0;width:max-content;min-width:100%}
+.xl td{border:1px solid var(--line);padding:4px 8px;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;text-align:left;vertical-align:top}
+.xl tr:first-child td{background:color-mix(in srgb,#1f7a4d 12%,var(--card));font-weight:700}
+.docup{margin-top:10px}
+.dstage:fullscreen{height:100vh}
+.ro .docup,.ro .ddel{display:none!important}
 .irow{padding:10px 4px;border-bottom:1px solid var(--line)}
 .irow:last-child{border-bottom:0}
 .irow:hover{background:color-mix(in srgb,var(--brand) 4%,transparent)}
@@ -373,6 +408,7 @@ async function idbDel(id){const d=await idb();return new Promise((ok,no)=>{const
 async function idbGet(id){const d=await idb();return new Promise((ok,no)=>{const r=d.transaction('files').objectStore('files').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function saveBlob(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 async function putProject(p){if(mode==='gas'){await api({action:'put',p});P[p.id]=p;renderAll();return}if(mode==='db'){await db.doc('projects/'+p.id).set(p)}else{P[p.id]=p;lsSave();renderAll()}}
+async function patchDocs(id,docs){if(mode==='gas'){const p={...P[id],docs,updatedAt:Date.now()};await api({action:'put',p});P[id]=p;renderList();return}if(mode==='db'){await db.doc('projects/'+id).update({docs,updatedAt:Date.now()})}else{P[id].docs=docs;P[id].updatedAt=Date.now();lsSave();renderList()}}
 async function patchNotes(id,notes){if(mode==='gas'){const p={...P[id],notes,updatedAt:Date.now()};await api({action:'put',p});P[id]=p;renderAll();return}if(mode==='db'){await db.doc('projects/'+id).update({notes,updatedAt:Date.now()})}else{P[id].notes=notes;P[id].updatedAt=Date.now();lsSave();renderAll()}}
 async function rmProject(id){if(mode==='gas'){await api({action:'del',id});delete P[id];renderAll();return}if(mode==='db'){await db.doc('projects/'+id).delete()}else{delete P[id];lsSave();renderAll()}}
 async function log(e){e.at=Date.now();e.by=uid||'';if(mode!=='db')e._id='h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);if(mode==='gas'){await api({action:'log',e});H.unshift(e);renderHistory();return}if(mode==='db'){await db.collection('history').add(e)}else{H.unshift(e);lsSave();renderHistory()}}
@@ -429,13 +465,14 @@ function drawDash(){
   $('#headline').innerHTML=!L.length?bi('لا توجد مشاريع بعد — أضف مشروعاً أو استورد ملف Excel','No projects yet — add one or import an Excel file'):(st.expiring||st.expired)?bi(`${st.expiring} عقود تقارب الانتهاء خلال 90 يوماً و${st.expired} منتهية من أصل ${L.length} مشروعاً`,`${st.expiring} contracts expiring within 90 days and ${st.expired} expired, out of ${L.length} projects`):bi(`كل العقود المؤرخة سارية — ${L.length} مشروعاً تحت المراجعة`,`All dated contracts are active — ${L.length} projects under audit`);
   const n=L.length||1,pc=(a,b)=>b?Math.round(a/b*100):0;
   $('#kpis').innerHTML=[
-    {c:'key',ic:'money',k:'money',l:['إجمالي قيمة العقود','Total Contract Value'],v:money(amt),u:'SAR',s:[`${withAmt} من ${L.length} مشروعاً بقيمة مُدخلة`,`${withAmt} of ${L.length} projects with amount`],m:pc(withAmt,L.length)},
+    {c:'key',ic:'money',k:'money',l:['إجمالي قيمة العقود','Total Contract Value'],v:money(Math.round(amt)),u:'SAR',s:[`${withAmt} من ${L.length} مشروعاً بقيمة مُدخلة`,`${withAmt} of ${L.length} projects with amount`],m:pc(withAmt,L.length)},
     {c:'k-ok',ic:'shield',k:'health',l:['متوسط سلامة المراجعة','Avg. Audit Health'],v:avg===null?'—':avg+'%',s:['نسبة البنود المطابقة','Share of compliant items'],m:avg||0},
     {c:'k-mid',ic:'calendar',k:'renew',l:['عقود تحتاج تجديد','Contracts to Renew'],v:st.expiring+st.expired,s:[`${st.expiring} قاربت · ${st.expired} منتهية`,`${st.expiring} expiring · ${st.expired} expired`],m:pc(st.expiring+st.expired,n)},
     {c:'k-bad',ic:'alert',k:'bad',l:['بنود غير مطابقة','Non-compliant Items'],v:bad,s:[`من أصل ${tot} بنداً مُقيّماً`,`Out of ${tot} rated items`],m:pc(bad,tot)},
     {c:'k-mid',ic:'clock',k:'stale',l:['مراجعات متأخرة','Audits Overdue'],v:stale,s:['لم تُراجع منذ أكثر من 90 يوماً','Not audited in 90+ days'],m:pc(stale,n)},
     {c:'',ic:'clip',k:'notes',l:['الملاحظات والمرفقات','Notes & Attachments'],v:notes,u:'📎 '+files,s:[`${L.filter(p=>(p.notes||[]).length).length} مشروعاً عليها ملاحظات`,`${L.filter(p=>(p.notes||[]).length).length} projects with notes`],m:pc(L.filter(p=>(p.notes||[]).length).length,n)}
   ].map(k=>`<button class="kpi ${k.c}" data-k="${k.k}" title="اضغط للتفاصيل / Click for details"><span class="ic">${IC(k.ic)}</span><div class="l">${bi(k.l[0],k.l[1])}</div><div class="v">${esc(k.v)}${k.u?`<small>${esc(k.u)}</small>`:''}</div><div class="s">${bi(esc(k.s[0]),esc(k.s[1]))}</div><div class="mb"><i style="width:${Math.min(100,k.m)}%"></i></div><span class="more">التفاصيل ‹<span class="en">Details</span></span></button>`).join('');
+  document.querySelectorAll('#kpis .v').forEach(el=>{el.style.fontSize='';let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&s>14){s-=1;el.style.fontSize=s+'px'}});
   drawAlerts(L);drawFeed();
   if(window.Chart){
     Chart.defaults.plugins.tooltip.callbacks.title=it=>{if(!it.length)return '';const l=it[0].chart.data.labels[it[0].dataIndex];return Array.isArray(l)?l.join(' | '):l};Chart.defaults.font.family='"IBM Plex Sans Arabic",Tahoma,sans-serif';Chart.defaults.color=css('--mute');Chart.defaults.borderColor=css('--line');
@@ -510,7 +547,7 @@ $('#cHeat').addEventListener('mousemove',e=>{const m=hit(heatMap,e.currentTarget
 $('#cHeat').addEventListener('mouseleave',hideTip);$('#cHeat').addEventListener('click',e=>{const m=hit(heatMap,e.currentTarget,e);if(m){hideTip();openP(m.p.id)}});
 $('#cGantt').addEventListener('mousemove',e=>{const m=hit(ganttMap,e.currentTarget,e);e.currentTarget.style.cursor=m?'pointer':'default';if(!m)return hideTip();if(m.name)return showTip(e,`<b>${esc(pname(m.p.name))}</b><br>اضغط لفتح المشروع / Click to open project`);const e2=pd(m.p.endDate),d=Math.round((e2-T0)/864e5);showTip(e,`<b>${esc(pname(m.p.name))}</b><br>التوقيع / Signed: ${fd(m.p.signDate)}<br>الانتهاء / Ends: ${fd(m.p.endDate)}<br>${d>=0?'متبقٍ '+d+' يوماً / '+d+' days left':'منتهٍ منذ '+(-d)+' يوماً / expired '+(-d)+' days ago'}`)});
 $('#cGantt').addEventListener('mouseleave',hideTip);$('#cGantt').addEventListener('click',e=>{const m=hit(ganttMap,e.currentTarget,e);if(m){hideTip();openP(m.p.id)}});
-let rz;const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('#v-dash').hidden){drawHeat();drawGantt()}},80)});ro.observe($('#v-dash'));
+let rz;const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('#v-dash').hidden){drawHeat();drawGantt();document.querySelectorAll('#kpis .v').forEach(el=>{el.style.fontSize='';let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&s>14){s-=1;el.style.fontSize=s+'px'}})}},80)});ro.observe($('#v-dash'));
 
 /* ---------- قائمة المشاريع ---------- */
 $('#q').oninput=renderList;$('#fSt').onchange=renderList;
@@ -520,7 +557,7 @@ function renderList(){
   $('#cnt').textContent=`${L.length} مشروع / ${L.length} projects`;
   if(!L.length){$('#plist').innerHTML=`<div class="empty" style="padding:20px">${Object.keys(P).length?'لا توجد نتائج<br>No results':'لا توجد مشاريع بعد<br>No projects yet'}${!Object.keys(P).length&&mode==='gas'&&EKEY?'<br><br><button class="btn" id="bSeed">تحميل البيانات التجريبية<span class="en">Load sample data</span></button>':''}</div>`;const bs=$('#bSeed');if(bs)bs.onclick=async()=>{bs.disabled=true;try{const d=JSON.parse($('#seed').textContent);await api({action:'bulk',P:d.P,H:d.H});await pull();toast('تم تحميل البيانات التجريبية / Sample data loaded')}catch(e){toast('تعذّر التحميل / Failed: '+e.message);bs.disabled=false}};return}
   const sel=cur&&cur.id;
-  $('#plist').innerHTML=L.map(p=>{const s=status(p),h=health(p),o=pn(p.name),nf=(p.notes||[]).reduce((a,n)=>a+(n.files||[]).length,0);return `<button class="pit${p.id===sel?' sel':''}" data-id="${esc(p.id)}"><span class="t"><span>${esc(p.no)}</span>${esc(o.a)}</span>${o.e?`<span class="en" style="margin:0;font-size:13px">${esc(o.e)}</span>`:''}${h===null?'':`<span class="ring" style="--p:${h};--c:var(${h>=75?'--ok':h>=50?'--mid':'--bad'})"><b>${h}%</b></span>`}<span class="r"><span class="pill p-${s.k}">${s.l}</span>${(p.notes||[]).length?`<span>📝 ${(p.notes||[]).length}${nf?' · 📎 '+nf:''}</span>`:''}</span></button>`}).join('');
+  $('#plist').innerHTML=L.map(p=>{const s=status(p),h=health(p),o=pn(p.name),nf=(p.notes||[]).reduce((a,n)=>a+(n.files||[]).length,0);return `<button class="pit${p.id===sel?' sel':''}" data-id="${esc(p.id)}"><span class="t"><span>${esc(p.no)}</span>${esc(o.a)}</span>${o.e?`<span class="en" style="margin:0;font-size:13px">${esc(o.e)}</span>`:''}${h===null?'':`<span class="ring" style="--p:${h};--c:var(${h>=75?'--ok':h>=50?'--mid':'--bad'})"><b>${h}%</b></span>`}<span class="r"><span class="pill p-${s.k}">${s.l}</span>${(p.notes||[]).length?`<span>📝 ${(p.notes||[]).length}${nf?' · 📎 '+nf:''}</span>`:''}${(()=>{const dn=Object.values(p.docs||{}).reduce((a,x)=>a+x.length,0);return dn?`<span>📁 ${dn}</span>`:''})()}</span></button>`}).join('');
 }
 $('#plist').addEventListener('click',e=>{const b=e.target.closest('.pit');if(b)openP(b.dataset.id,true)});
 
@@ -548,6 +585,7 @@ function openP(id,fromList){
     <label>${L('amount',' (SAR)')}<input data-k="amount" type="number" min="0" step="1" value="${esc(cur.amount??'')}"></label>
     <label>${L('lastAudit')}<input data-k="lastAudit" type="date" value="${esc(cur.lastAudit||'')}"></label>
   </div></div>
+  <div class="fs" id="docsBox"><h4>مستندات المشروع${en('Project Documents')}</h4><div class="dtabs" role="tablist" id="dtabs"></div><div id="dpane"></div></div>
   <div class="fs"><h4>بنود المراجعة${en('Audit Items')}</h4><div class="ihead"><span>البند<span class="en">Item</span></span><span>الحالة<span class="en">Status</span></span><span>ملاحظة على البند<span class="en">Item note</span></span></div><div class="irows">${ITEMS.map(([k,a,lst,e],i)=>`<div class="irow"><label class="iname" for="it_${k}"><span class="inum">${i+1}</span><span>${dot(k)}${a}${en(e)}</span></label><select id="it_${k}" data-k="${k}">${opt(lst,cur[k])}</select><textarea data-k="n_${k}" rows="1" placeholder="أضف ملاحظة… / Add a note…" aria-label="ملاحظة ${a} / ${e} note">${esc(cur['n_'+k]||'')}</textarea></div>`).join('')}</div></div>
   <div class="fs"><h4>${LBLX.remarks[0]}${en(LBLX.remarks[1])}</h4><textarea data-k="remarks" placeholder="الملاحظة العامة للمراجع / General auditor remark">${esc(cur.remarks||'')}</textarea></div>
   <div class="fs"><h4 style="display:flex;gap:10px;align-items:flex-start"><span>كل مرفقات المشروع${en('All project attachments')}</span><span id="galN" style="font-size:13px;padding:2px 10px;border-radius:99px;background:var(--brand);color:light-dark(#fff,#08161c)">${(cur.notes||[]).reduce((a,n)=>a+(n.files||[]).length,0)}</span></h4><div class="gal" id="gal">${galHtml(cur.notes)||'<p class="muted" style="font-size:14px;margin:0;grid-column:1/-1">لا توجد مرفقات بعد — أضفها مع ملاحظة بالأسفل<span class="en">No attachments yet — add them with a note below</span></p>'}</div></div>
@@ -565,6 +603,7 @@ function openP(id,fromList){
   dr.ondragover=e=>{e.preventDefault();dr.classList.add('hot')};dr.ondragleave=()=>dr.classList.remove('hot');
   dr.ondrop=e=>{e.preventDefault();dr.classList.remove('hot');addPend(e.dataTransfer.files)};fi.onchange=()=>{addPend(fi.files);fi.value=''};
   $('#nAdd').onclick=addNote;
+  renderDocs();
   if(isRO())$('#dBody').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
   $('#edEmpty').hidden=true;$('#edMain').hidden=false;renderList();
   if(fromList&&innerWidth<900)$('#ed').scrollIntoView({behavior:'smooth',block:'start'});
@@ -576,6 +615,70 @@ const canDelFile=()=>!isRO()&&(mode==='local'||mode==='gas'||!!assets);
 function fileEd(f,nid){return canDelFile()?`<span class="fw">${fileHtml(f)}<button class="fdel" data-nid="${esc(nid)}" data-fk="${esc(fkey(f))}" title="حذف المرفق / Delete attachment" aria-label="حذف المرفق / Delete attachment">✕</button></span>`:fileHtml(f)}
 function galHtml(notes){const a=[];(notes||[]).forEach(n=>(n.files||[]).forEach(f=>a.push(fileEd(f,n.id))));return a.join('')}
 function noteHtml(n){return `<div class="note"><div class="m">${esc(names[n.by]||'')} ${new Date(n.at).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}</div>${n.text?`<p>${esc(n.text)}</p>`:''}${(n.files||[]).length?`<div class="files">${n.files.map(f=>fileEd(f,n.id)).join('')}</div>`:''}</div>`}
+/* ---------- مستندات المشروع ---------- */
+const DCATS=[['manpower','Manpower List','قائمة العمالة'],['orgChart','Org Chart','الهيكل التنظيمي'],['agreement','Agreement','الاتفاقية'],['material','Material','المواد'],['schedule','Schedule','الجدول الزمني'],['letters','Letters','الخطابات']];
+let dCat='manpower',dSel=0,dUrl=null;
+const extOf=n=>(String(n).split('.').pop()||'').toLowerCase();
+const kindOf=f=>{const e=extOf(f.name),t=f.type||'';return e==='pdf'||t.includes('pdf')?'pdf':/^(xlsx|xlsm|xls|csv)$/.test(e)||t.includes('sheet')||t.includes('excel')?'xls':/^(png|jpe?g|gif|webp|bmp)$/.test(e)||t.startsWith('image/')?'img':/^(docx?|pptx?)$/.test(e)?'doc':'other'};
+const extLbl={pdf:'PDF',xls:'XLS',img:'IMG',doc:'DOC',other:'FILE'};
+function docList(){return ((cur&&(P[cur.id]||cur).docs)||{})[dCat]||[]}
+function renderDocs(){
+  if(!$('#dtabs')||!cur)return;const D=(P[cur.id]||cur).docs||{};
+  $('#dtabs').innerHTML=DCATS.map(([k,e,a])=>`<button class="dtab" role="tab" data-c="${k}" aria-selected="${k===dCat}"><span>${a}<span class="en">${e}</span></span><span class="n${(D[k]||[]).length?'':' z'}">${(D[k]||[]).length}</span></button>`).join('');
+  const L=docList();if(dSel>=L.length)dSel=Math.max(0,L.length-1);
+  const can=!isRO()&&(mode==='local'||mode==='gas'||!!assets);
+  const c=DCATS.find(x=>x[0]===dCat);
+  $('#dpane').innerHTML=(L.length?`<div class="dfiles">${L.map((f,i)=>{const k=kindOf(f);return `<button class="dfile" data-i="${i}" aria-pressed="${i===dSel}"><span class="ext ${k}">${extLbl[k]}</span><span class="nm">${esc(f.name)}</span><span class="dt">${f.at?fd(iso(new Date(f.at))):''}</span></button>`}).join('')}</div>
+    <div class="dview"><div class="bar"><b id="dvName"></b><span class="acts2"><button class="btn" id="dvFull">⛶ ملء الشاشة<span class="en">Full screen</span></button><a class="btn" id="dvOpen" target="_blank" rel="noopener" href="#">↗ فتح في نافذة<span class="en">Open</span></a><button class="btn dan ddel" id="dvDel">✕ حذف<span class="en">Delete</span></button></span></div><div class="dstage" id="dstage"><div class="msg">جارِ التحميل… / Loading…</div></div></div>`
+    :`<div class="empty" style="padding:28px">لا توجد ملفات في «${c[2]}» بعد<br><span class="muted" style="font-size:13px">No files in “${c[1]}” yet</span></div>`)+
+    (can?`<div class="docup"><div class="drop" id="ddrop" tabindex="0">${IC('clip')}اسحب ملفات «${c[2]}» هنا أو اضغط لاختيارها — تُرفع وتُحفظ مباشرة<br>Drag ${c[1]} files here or click — uploaded &amp; saved instantly (PDF, Excel, Word, images · max 25 MB)</div><input type="file" id="dfile" multiple hidden></div>`:'');
+  if(L.length)showDoc(L[dSel]);
+  const dd=$('#ddrop'),fi=$('#dfile');
+  if(dd){dd.onclick=()=>fi.click();dd.onkeydown=e=>{if(e.key==='Enter')fi.click()};dd.ondragover=e=>{e.preventDefault();dd.classList.add('hot')};dd.ondragleave=()=>dd.classList.remove('hot');dd.ondrop=e=>{e.preventDefault();dd.classList.remove('hot');uploadDocs(e.dataTransfer.files)};fi.onchange=()=>{uploadDocs(fi.files);fi.value=''}}
+}
+async function showDoc(f){
+  if(dUrl){URL.revokeObjectURL(dUrl);dUrl=null}
+  const st=$('#dstage');if(!st)return;$('#dvName').textContent=f.name;const k=kindOf(f),op=$('#dvOpen');
+  const blobFrom=async()=>{if(f.lid)return await idbGet(f.lid);if(f.id){const r=await fetch('/_blob/'+encodeURIComponent(f.id));return await r.blob()}return null};
+  try{
+    if(f.gid){const u='https://drive.google.com/file/d/'+encodeURIComponent(f.gid);op.href=u+'/view';st.innerHTML=`<iframe src="${u}/preview" allow="autoplay; fullscreen" title="${esc(f.name)}"></iframe>`;return}
+    const b=await blobFrom();if(!b){st.innerHTML='<div class="msg">الملف غير موجود في هذا المتصفح<br>File not found in this browser</div>';op.removeAttribute('href');return}
+    dUrl=URL.createObjectURL(b.type?b:new Blob([b],{type:f.type||''}));op.href=dUrl;op.setAttribute('download',f.name);
+    if(k==='pdf')st.innerHTML=`<iframe src="${dUrl}" title="${esc(f.name)}"></iframe>`;
+    else if(k==='img')st.innerHTML=`<img src="${dUrl}" alt="${esc(f.name)}">`;
+    else if(k==='xls'){st.innerHTML='<div class="msg">جارِ قراءة الجدول… / Reading spreadsheet…</div>';await loadXLSX();const wb=XLSX.read(await b.arrayBuffer());const box=document.createElement('div');box.className='xl';
+      const shs=wb.SheetNames;box.innerHTML=`<div class="sh">${shs.map((n,i)=>`<button data-s="${i}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}</div><div class="tb"></div>`;
+      const show=i=>{box.querySelectorAll('.sh button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==i));const ws=wb.Sheets[shs[i]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}).filter(r=>r.some(v=>String(v).trim()!==''));
+        box.querySelector('.tb').innerHTML=rows.length?`<table>${rows.slice(0,2000).map(r=>`<tr>${r.map(v=>`<td title="${esc(v)}">${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`:'<div class="msg" style="position:static;padding:30px">ورقة فارغة / Empty sheet</div>'};
+      box.querySelector('.sh').onclick=e=>{const t=e.target.closest('button');if(t)show(+t.dataset.s)};st.innerHTML='';st.appendChild(box);show(0)}
+    else st.innerHTML=`<div class="msg">لا يمكن عرض هذا النوع داخل الصفحة<br>This file type can't be previewed — use “Open”</div>`;
+  }catch(e){st.innerHTML='<div class="msg">تعذّر عرض الملف<br>Could not preview the file</div>'}
+}
+async function uploadDocs(fl){
+  if(!cur||!orig){toast('احفظ المشروع أولاً / Save the project first');return}
+  const files=[...fl].filter(f=>{if(f.size>25*1048576){toast('الملف أكبر من 25 م.ب / File over 25 MB: '+f.name);return false}return true});if(!files.length)return;
+  const c=DCATS.find(x=>x[0]===dCat),cat=dCat;savingOn(`جارِ رفع ${files.length} ملف إلى «${c[2]}»…`,`Uploading ${files.length} file(s) to “${c[1]}”…`);
+  try{const added=[];for(const f of files){let rec={name:f.name,size:f.size,type:f.type,at:Date.now(),by:uid||''};
+      if(mode==='gas'){const r=await api({action:'upload',name:f.name,type:f.type,data:await b64(f),path:[pname(cur.name),c[1]]});rec.gid=r.id}
+      else if(mode==='db'&&assets){const r=await assets.upload(f);rec.id=r.id}
+      else{rec.lid='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await idbPut(rec.lid,f)}
+      added.push(rec)}
+    const docs=JSON.parse(JSON.stringify((P[cur.id]&&P[cur.id].docs)||{}));docs[cat]=[...(docs[cat]||[]),...added];
+    await patchDocs(cur.id,docs);cur.docs=docs;orig=P[cur.id];
+    await log({pid:cur.id,pname:cur.name,action:'doc',text:c[2]+' / '+c[1]+': '+added.map(x=>x.name).join('، '),files:added.map(x=>({gid:x.gid||'',id:x.id||'',lid:x.lid||'',name:x.name,size:x.size}))});
+    dCat=cat;dSel=docs[cat].length-added.length;renderDocs();toast(`✓ تم رفع ${added.length} ملف / ${added.length} file(s) uploaded`)}
+  catch(e){toast('تعذّر الرفع / Upload failed: '+(e&&e.message||e))}finally{savingOff()}
+}
+$('#dBody').addEventListener('click',async e=>{
+  const t=e.target.closest('.dtab');if(t){dCat=t.dataset.c;dSel=0;renderDocs();return}
+  const f=e.target.closest('.dfile');if(f){dSel=+f.dataset.i;$('#dpane').querySelectorAll('.dfile').forEach(x=>x.setAttribute('aria-pressed',x===f));showDoc(docList()[dSel]);return}
+  if(e.target.closest('#dvFull')){const s=$('#dstage');try{s.requestFullscreen?await s.requestFullscreen():s.webkitRequestFullscreen&&s.webkitRequestFullscreen()}catch(err){toast('ملء الشاشة غير متاح هنا / Full screen not available')}return}
+  const d=e.target.closest('#dvDel');if(d){if(!d.dataset.c){d.dataset.c='1';d.innerHTML='اضغط للتأكيد<span class="en">Click to confirm</span>';setTimeout(()=>{if(d.isConnected){delete d.dataset.c;d.innerHTML='✕ حذف<span class="en">Delete</span>'}},4000);return}
+    const L=docList(),f0=L[dSel];if(!f0)return;const c=DCATS.find(x=>x[0]===dCat);savingOn('جارِ الحذف…','Deleting…');
+    try{const docs=JSON.parse(JSON.stringify(P[cur.id].docs||{}));docs[dCat]=(docs[dCat]||[]).filter((x,i)=>i!==dSel);await patchDocs(cur.id,docs);cur.docs=docs;orig=P[cur.id];
+      try{if(f0.gid)await api({action:'delfile',id:f0.gid});else if(f0.lid)await idbDel(f0.lid);else if(f0.id&&assets)await assets.delete(f0.id)}catch(err){}
+      await log({pid:cur.id,pname:cur.name,action:'deldoc',text:c[2]+' / '+c[1]+': '+f0.name});dSel=0;renderDocs();toast('حُذف الملف / File deleted')}catch(err){toast('تعذّر الحذف / Delete failed')}finally{savingOff()}}
+});
 function refreshNotesUI(notes){$('#nList').innerHTML=notes.slice().reverse().map(noteHtml).join('')||'<p class="muted" style="font-size:14px">لا توجد ملاحظات بعد / No notes yet</p>';const g=galHtml(notes),n=notes.reduce((a,x)=>a+(x.files||[]).length,0);$('#gal').innerHTML=g||'<p class="muted" style="font-size:14px;margin:0;grid-column:1/-1">لا توجد مرفقات بعد<span class="en">No attachments yet</span></p>';$('#galN').textContent=n}
 async function delFile(nid,fk){
   const notes=JSON.parse(JSON.stringify(P[cur.id].notes||[]));const n=notes.find(x=>x.id===nid);if(!n)return;const f=(n.files||[]).find(x=>fkey(x)===fk);if(!f)return;
@@ -622,13 +725,15 @@ $('#bClr').onclick=async()=>{const b=$('#bClr');if(!b.dataset.c){b.dataset.c='1'
   try{if(mode==='db'){for(const id of Object.keys(P))await db.doc('projects/'+id).delete();for(const x of H)if(x._id)await db.doc('history/'+x._id).delete();await db.doc('meta/info').set({sample:false})}else{P={};H=[];sample=false;lsSave();$('#sampleNote').hidden=true;renderAll();renderHistory()}clearEd();toast('تم مسح البيانات التجريبية / Sample data cleared')}catch(e){toast('تعذّر المسح / Clear failed')}};
 
 /* ---------- سجل التعديلات ---------- */
-const ACT={create:'إضافة / Created',update:'تعديل / Updated',note:'ملاحظة / Note',delete:'حذف / Deleted',import:'استيراد / Import',restore:'استرجاع / Restored',delfile:'حذف مرفق / File removed'};
+const ACT={create:'إضافة / Created',update:'تعديل / Updated',note:'ملاحظة / Note',delete:'حذف / Deleted',import:'استيراد / Import',restore:'استرجاع / Restored',delfile:'حذف مرفق / File removed',doc:'رفع مستند / Document',deldoc:'حذف مستند / Document removed'};
 function histHtml(h){
   const who=names[h.by]||(h.by&&h.by===uid?'أنت / You':'');
   const tm=new Date(h.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   let body='';
   if(h.changes&&h.changes.length)body=`<ul class="chg">${h.changes.slice(0,14).map(c=>`<li>${esc(LBL[c.k]||c.k)}: ${c.from!==''&&c.from!=null?`<s>${esc(fmtV(c.k,c.from))}</s> ← `:''}<ins>${esc(fmtV(c.k,c.to))}</ins></li>`).join('')}${h.changes.length>14?`<li class="muted">+${h.changes.length-14} حقول أخرى / more fields</li>`:''}</ul>`;
   if(h.action==='note')body=`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(h.text)}</p>${(h.files||[]).length?`<div class="files">${h.files.map(fileHtml).join('')}</div>`:''}`;
+  if(h.action==='doc')body=`<p style="margin:6px 0 0">${esc(h.text||'')}</p>${(h.files||[]).length?`<div class="files">${h.files.map(fileHtml).join('')}</div>`:''}`;
+  if(h.action==='deldoc')body=`<p style="margin:6px 0 0"><s>${esc(h.text||'')}</s></p>`;
   if(h.action==='delfile')body=`<p style="margin:6px 0 0">📎 <s>${esc(h.text||'')}</s></p>`;
   if(h.action==='import')body=`<p style="margin:6px 0 0">${esc(h.text||'')}</p>`;
   const canUndo=h._id&&((h.action==='update'&&P[h.pid])||(h.action==='delete'&&h.snapshot&&!P[h.pid]));
@@ -754,6 +859,8 @@ $('#bExp').onclick=async()=>{
     const irow=[];L.forEach(p=>ITEMS.forEach(([k,a,,e],i)=>{const s=score(k,p[k]);irow.push([pname(p.name),i+1,a+' / '+e,p[k]?ar(p[k]):'',s===null||s===undefined?'لا ينطبق / N/A':SC[s],s===null||s===undefined?'':s,p['n_'+k]||''])}));
     // 4) الملاحظات والمرفقات
     const nrow=[],nlinks=[];L.forEach(p=>(p.notes||[]).forEach(n=>{const fs=n.files||[];if(!fs.length)nrow.push([pname(p.name),new Date(n.at),n.text||'','','']);else fs.forEach((f,fi)=>{const u=fileUrl(f);nrow.push([pname(p.name),new Date(n.at),fi?'':(n.text||''),f.name,u?'فتح الملف / Open file':'']);if(u)nlinks.push([nrow.length,4,u])})}));
+    // 4ب) المستندات
+    const drow=[],dlinks=[];L.forEach(p=>DCATS.forEach(([k,e,a])=>((p.docs||{})[k]||[]).forEach(f=>{const u=fileUrl(f);drow.push([pname(p.name),a+' / '+e,f.name,f.at?new Date(f.at):'',u?'فتح الملف / Open file':'']);if(u)dlinks.push([drow.length,4,u])})));
     // 5) السجل
     const hrow=H.map(x=>[new Date(x.at),pname(x.pname),ACT[x.action]||x.action,x.action==='note'||x.action==='delfile'||x.action==='import'?(x.text||''):(x.changes||[]).map(c=>`${LBL[c.k]||c.k}: ${fmtV(c.k,c.from)} ← ${fmtV(c.k,c.to)}`).join(' | ')]);
     const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
@@ -761,6 +868,7 @@ $('#bExp').onclick=async()=>{
     XLSX.utils.book_append_sheet(wb,sheet([ph,...prow],ph.map((x,i)=>i===1?42:i===2?22:i>=8&&i<8+ITEMS.length*2?(i%2?30:24):16)),'Projects - المشاريع');
     XLSX.utils.book_append_sheet(wb,sheet([[B('المشروع','Project'),B('رقم البند','Item #'),B('البند','Audit Item'),B('الحالة','Status'),B('النتيجة','Result'),B('النقاط (0-2)','Score (0-2)'),B('ملاحظة البند','Item Note')],...irow],[40,10,32,34,22,12,50]),'Audit Items - البنود');
     XLSX.utils.book_append_sheet(wb,sheet([[B('المشروع','Project'),B('التاريخ','Date'),B('الملاحظة','Note'),B('المرفق','Attachment'),B('الرابط','Link')],...nrow],[40,14,60,34,20],nlinks),'Notes - الملاحظات');
+    XLSX.utils.book_append_sheet(wb,sheet([[B('المشروع','Project'),B('التصنيف','Category'),B('الملف','File'),B('تاريخ الرفع','Uploaded'),B('الرابط','Link')],...drow],[40,30,44,16,20],dlinks),'Documents - المستندات');
     XLSX.utils.book_append_sheet(wb,sheet([[B('التاريخ','Date'),B('المشروع','Project'),B('العملية','Action'),B('التفاصيل','Details')],...hrow],[18,40,20,100]),'History - السجل');
     const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});const fn='Aramco_Projects_Auditor_'+iso(T0)+'.xlsx';
     if(downloads)await downloads.save({filename:fn,data:new Blob([buf])});else saveBlob(fn,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));toast('تم تصدير الملف / File exported')}
